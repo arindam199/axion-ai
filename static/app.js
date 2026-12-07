@@ -1,4 +1,4 @@
-/* AxiomDocs Frontend Controller — Universal Local AI Studio */
+/* Axion AI Frontend Controller — Universal Local AI Studio */
 
 const state = {
   documents: [],
@@ -7,8 +7,8 @@ const state = {
   outputStyle: "auto",
   settings: {
     engine_mode: "local_ml",
-    engine_label: "AxiomDocs Local AI Engine",
-    default_model: "axiom-hybrid-v2",
+    engine_label: "Axion AI Local Engine",
+    default_model: "axion-hybrid-v2",
     available_models: [],
   },
   interactionId: null,
@@ -402,7 +402,7 @@ function renderDocuments() {
 
   if (!state.documents.length) {
     els.documentList.innerHTML =
-      '<div class="empty-docs">Upload any PDF, Word, PowerPoint, Excel, or text document. AxiomDocs automatically detects its type, structure, concepts, metrics, and entities locally.</div>';
+      '<div class="empty-docs">Upload any PDF, Word, PowerPoint, Excel, or text document. Axion AI automatically detects its type, structure, concepts, metrics, and entities locally.</div>';
     els.contextDocsSummary.textContent = "No document selected — upload or select documents from the Document Vault.";
     els.insightMetricsRow.classList.add("hidden");
     renderQuickChips([]);
@@ -550,7 +550,7 @@ async function uploadFiles(fileList) {
   }
 
   els.uploadStatus.classList.remove("hidden");
-  els.uploadStatus.textContent = `Parsing & running AxiomDocs local AI detection on ${fileList.length} file(s)...`;
+  els.uploadStatus.textContent = `Parsing & running Axion AI local detection on ${fileList.length} file(s)...`;
 
   try {
     const res = await fetch("/api/documents/upload", { method: "POST", body: formData });
@@ -585,7 +585,7 @@ async function openInspector(docId) {
   state.inspectorDocId = docId;
   els.inspectorSearchInput.value = "";
   els.inspectorModal.classList.remove("hidden");
-  els.inspectorIntelligence.innerHTML = '<div class="loading-banner"><div class="spinner"></div><span>Running AxiomDocs local AI audit...</span></div>';
+  els.inspectorIntelligence.innerHTML = '<div class="loading-banner"><div class="spinner"></div><span>Running Axion AI local audit...</span></div>';
   els.inspectorChunks.innerHTML = "";
 
   const res = await fetch(`/api/documents/${encodeURIComponent(docId)}`);
@@ -694,7 +694,7 @@ async function submitQuery(e) {
 
   const aiMsg = appendMessage(
     "ai",
-    `AxiomDocs AI (${els.modelSelect.value})`,
+    `Axion AI (${els.modelSelect.value})`,
     `<div class="loading-banner"><div class="wave-bars"><span></span><span></span><span></span><span></span></div><span>Classifying intent &amp; retrieving semantic evidence...</span></div>`
   );
   const contentEl = aiMsg.querySelector(".msg-content");
@@ -751,7 +751,7 @@ async function submitQuery(e) {
           retrievedChunks = payload.retrieved_chunks || [];
           const pct = Math.round((payload.intent_confidence || 0) * 100);
           aiMsg.querySelector(".msg-header-label").textContent =
-            `AxiomDocs AI (${payload.model}) · Intent: ${payload.detected_intent} (${pct}%)`;
+            `Axion AI (${payload.model}) · Intent: ${payload.detected_intent} (${pct}%)`;
         } else if (eventName === "delta") {
           fullText += payload.text || "";
           contentEl.innerHTML = renderMarkdown(fullText);
@@ -1286,7 +1286,7 @@ function applyTheme(themeName) {
   document.documentElement.setAttribute("data-theme", chosen);
   if (els.themeSelect) els.themeSelect.value = chosen;
   try {
-    localStorage.setItem("axiomdocs_theme", chosen);
+    localStorage.setItem("axion_ai_theme", chosen);
   } catch (_) {}
 }
 
@@ -1469,12 +1469,12 @@ function bindEvents() {
   });
   els.downloadQuestionsBtn.addEventListener("click", () => {
     if (!state.latestQuestionBank) return;
-    downloadTextFile("axiomdocs-questions.md", questionBankToMarkdown(state.latestQuestionBank));
+    downloadTextFile("axion-ai-questions.md", questionBankToMarkdown(state.latestQuestionBank));
   });
   els.downloadQuestionsJsonBtn.addEventListener("click", () => {
     if (!state.latestQuestionBank) return;
     downloadTextFile(
-      "axiomdocs-questions.json",
+      "axion-ai-questions.json",
       JSON.stringify(state.latestQuestionBank, null, 2),
       "application/json;charset=utf-8"
     );
@@ -1512,14 +1512,14 @@ function bindEvents() {
   });
   els.downloadNotesBtn.addEventListener("click", () => {
     if (!state.latestNotes) return;
-    downloadTextFile("axiomdocs-notes.md", notesToMarkdown(state.latestNotes));
+    downloadTextFile("axion-ai-notes.md", notesToMarkdown(state.latestNotes));
   });
 }
 
 (async function init() {
   let savedTheme = "emerald";
   try {
-    savedTheme = localStorage.getItem("axiomdocs_theme") || "emerald";
+    savedTheme = localStorage.getItem("axion_ai_theme") || "emerald";
   } catch (_) {}
   applyTheme(savedTheme);
   bindEvents();

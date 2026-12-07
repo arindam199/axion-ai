@@ -1,4 +1,4 @@
-"""FastAPI application for DocMind AI — powered 100% by custom local ML & NLP models."""
+"""FastAPI application for Axion AI — powered 100% by custom local ML & NLP models."""
 
 from __future__ import annotations
 
@@ -90,7 +90,7 @@ async def _lifespan(_: FastAPI):
 
 
 app = FastAPI(
-    title="AxiomDocs",
+    title="Axion AI",
     description="Self-contained Local AI Document Intelligence Studio for universal document analysis, Q&A, structured notes, question generation, and interactive coaching.",
     version="2.0.0",
     lifespan=_lifespan,
@@ -135,7 +135,7 @@ def _to_summary(doc: DocumentRecord) -> DocumentSummary:
 def _settings_snapshot() -> SettingsStatusResponse:
     return SettingsStatusResponse(
         engine_mode="local_ml",
-        engine_label="AxiomDocs Local AI Engine (Offline · Zero External APIs)",
+        engine_label="Axion AI Local Engine (Offline · Zero External APIs)",
         default_model=settings.default_model,
         available_models=list(AVAILABLE_MODELS.values()),
     )

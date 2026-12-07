@@ -18,7 +18,7 @@ from sklearn.preprocessing import Normalizer
 
 from app.config import DATA_DIR
 
-MODEL_BUNDLE_PATH = DATA_DIR / "models" / "axiomdocs_ml.joblib"
+MODEL_BUNDLE_PATH = DATA_DIR / "models" / "axion_ai_ml.joblib"
 
 _TOKEN_RE = re.compile(r"[A-Za-z0-9_+#.-]{2,}")
 _STOPWORDS = {
@@ -492,7 +492,7 @@ class LocalMLSuite:
 
     def diagnostics(self) -> dict:
         return {
-            "engine_name": "AxiomDocs Local ML & NLP Engine",
+            "engine_name": "Axion AI Local ML & NLP Engine",
             "version": "2.0.0",
             "requires_external_api": False,
             "model_bundle_path": str(self.bundle_path),

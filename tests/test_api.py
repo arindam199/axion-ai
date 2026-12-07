@@ -1,4 +1,4 @@
-"""End-to-end integration tests for FastAPI endpoints powered by DocMind Local AI."""
+"""End-to-end integration tests for FastAPI endpoints powered by Axion AI."""
 
 from __future__ import annotations
 

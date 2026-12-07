@@ -1,1 +1,1 @@
-"""DocMind AI — Document-grounded AI study, interview, quiz, and Q&A studio."""
+"""Axion AI — Document-grounded local AI study, analysis, quiz, and interview studio."""

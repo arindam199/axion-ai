@@ -89,7 +89,7 @@ class SettingsStatusResponse(BaseModel):
     """Model engine status snapshot."""
 
     engine_mode: Literal["local_ml"] = "local_ml"
-    engine_label: str = "AxiomDocs Local AI Engine (Offline · Zero External APIs)"
+    engine_label: str = "Axion AI Local Engine (Offline · Zero External APIs)"
     default_model: str
     available_models: List[dict]
 

@@ -1,4 +1,4 @@
-"""Application configuration and AxiomDocs Local AI Engine profiles."""
+"""Application configuration and Axion AI Local Engine profiles."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 IS_VERCEL = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
 DATA_DIR = (
-    Path(os.getenv("AXIOMDOCS_DATA_DIR", "/tmp/axiomdocs_data"))
+    Path(os.getenv("AXION_DATA_DIR", "/tmp/axion_ai_data"))
     if IS_VERCEL
     else (BASE_DIR / "data")
 )
@@ -27,19 +27,19 @@ MAX_UPLOAD_MB = 50
 MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
 
 AVAILABLE_MODELS: Dict[str, Dict[str, str]] = {
-    "axiom-hybrid-v2": {
-        "id": "axiom-hybrid-v2",
-        "label": "Axiom Hybrid v2 (Classifier + LSA + TextRank)",
+    "axion-hybrid-v2": {
+        "id": "axion-hybrid-v2",
+        "label": "Axion Hybrid v2 (Classifier + LSA + TextRank)",
         "description": "Balanced local AI combining ML classification, BM25+LSA semantic retrieval, and TextRank summarization.",
     },
-    "axiom-deep-v2": {
-        "id": "axiom-deep-v2",
-        "label": "Axiom Deep Synthesis v2 (Extended Context)",
+    "axion-deep-v2": {
+        "id": "axion-deep-v2",
+        "label": "Axion Deep Synthesis v2 (Extended Context)",
         "description": "Extracts broader multi-section evidence, deeper definitions, and comprehensive synthesis.",
     },
-    "axiom-fast-v2": {
-        "id": "axiom-fast-v2",
-        "label": "Axiom Rapid Precision v2 (Concise Mode)",
+    "axion-fast-v2": {
+        "id": "axion-fast-v2",
+        "label": "Axion Rapid Precision v2 (Concise Mode)",
         "description": "High-speed concise answers focused on the top-ranked evidence.",
     },
 }
@@ -81,12 +81,12 @@ TEXT_LIKE_EXTENSIONS = {".txt", ".md", ".markdown", ".csv", ".json", ".py", ".js
 
 
 class RuntimeSettings:
-    """In-process runtime settings for AxiomDocs Local AI."""
+    """In-process runtime settings for Axion AI."""
 
     def __init__(self) -> None:
-        default_model = os.getenv("AXIOM_DEFAULT_MODEL", "axiom-hybrid-v2").strip()
+        default_model = os.getenv("AXION_DEFAULT_MODEL", "axion-hybrid-v2").strip()
         self.default_model: str = (
-            default_model if default_model in AVAILABLE_MODELS else "axiom-hybrid-v2"
+            default_model if default_model in AVAILABLE_MODELS else "axion-hybrid-v2"
         )
 
     def ensure_dirs(self) -> None:

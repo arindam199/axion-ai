@@ -185,9 +185,9 @@ class LocalAIEngine:
 
         doc_names = ", ".join(d.filename for d in docs)
         is_resume = any(d.doc_category_hint == "resume" for d in docs)
-        if output_style == "concise" or model == "axiom-fast-v2":
+        if output_style == "concise" or model == "axion-fast-v2":
             max_sentences = 5
-        elif output_style == "detailed" or model == "axiom-deep-v2":
+        elif output_style == "detailed" or model == "axion-deep-v2":
             max_sentences = 18
         else:
             max_sentences = 12
@@ -607,7 +607,7 @@ class LocalAIEngine:
                 document_title=kg.candidate_name or doc_names,
                 detected_domain=domain_label,
                 summary_context=(
-                    f"Generated {len(questions)} {req.question_type} question(s) using AxiomDocs Local AI"
+                    f"Generated {len(questions)} {req.question_type} question(s) using Axion AI"
                     + (f" focused on '{req.focus_topic}'." if req.focus_topic.strip() else f" across {len(docs)} document(s).")
                 ),
                 questions=questions,

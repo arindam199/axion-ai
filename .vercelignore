@@ -1,0 +1,9 @@
+.venv
+data
+tests
+.pytest_cache
+__pycache__
+*.pyc
+.env
+run.ps1
+requirements-dev.txt

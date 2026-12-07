@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <radialGradient id="bgGlow1" cx="52%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#0ea5e9" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#050b0a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="prismGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="50%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#34d399" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" rx="24" fill="#06100e"/>
+  <rect width="640" height="360" rx="24" fill="url(#bgGlow1)"/>
+
+  <g opacity="0.16" stroke="#10b981" stroke-width="0.8">
+    <path d="M40 290 L600 290 M80 250 L560 250 M120 210 L520 210"/>
+    <path d="M320 170 L90 340 M320 170 L210 340 M320 170 L320 340 M320 170 L430 340 M320 170 L550 340"/>
+  </g>
+
+  <circle cx="150" cy="110" r="56" fill="#10b981" opacity="0.18" filter="url(#softBlur)"/>
+  <circle cx="495" cy="120" r="64" fill="#f59e0b" opacity="0.15" filter="url(#softBlur)"/>
+
+  <g transform="translate(88, 92) rotate(-6)">
+    <rect width="150" height="190" rx="14" fill="url(#glassCard)" stroke="rgba(110,231,183,0.28)" stroke-width="1.2"/>
+    <rect x="18" y="22" width="44" height="12" rx="6" fill="#10b981" opacity="0.9"/>
+    <rect x="18" y="48" width="112" height="8" rx="4" fill="#e2f4ee" opacity="0.55"/>
+    <rect x="18" y="66" width="94" height="8" rx="4" fill="#e2f4ee" opacity="0.35"/>
+    <rect x="18" y="84" width="106" height="8" rx="4" fill="#e2f4ee" opacity="0.35"/>
+    <rect x="18" y="112" width="114" height="54" rx="8" fill="#071512" opacity="0.7" stroke="#34d399" stroke-opacity="0.38"/>
+    <path d="M30 152 L54 134 L76 144 L106 124 L120 132" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g transform="translate(402, 84) rotate(6)">
+    <rect width="156" height="192" rx="14" fill="url(#glassCard)" stroke="rgba(251,191,36,0.3)" stroke-width="1.2"/>
+    <rect x="18" y="20" width="52" height="12" rx="6" fill="#f59e0b" opacity="0.9"/>
+    <rect x="18" y="46" width="120" height="24" rx="7" fill="#10b981" opacity="0.22" stroke="#34d399" stroke-opacity="0.45"/>
+    <circle cx="32" cy="58" r="5" fill="#34d399"/>
+    <rect x="44" y="54" width="76" height="7" rx="3.5" fill="#f1f5f9" opacity="0.75"/>
+    <rect x="18" y="80" width="120" height="24" rx="7" fill="#0ea5e9" opacity="0.16" stroke="#38bdf8" stroke-opacity="0.4"/>
+    <circle cx="32" cy="92" r="5" fill="#38bdf8"/>
+    <rect x="44" y="88" width="66" height="7" rx="3.5" fill="#f1f5f9" opacity="0.65"/>
+    <rect x="18" y="116" width="120" height="52" rx="8" fill="#071512" opacity="0.7"/>
+    <rect x="30" y="130" width="22" height="28" rx="4" fill="#10b981" opacity="0.88"/>
+    <rect x="62" y="124" width="22" height="34" rx="4" fill="#0ea5e9" opacity="0.88"/>
+    <rect x="94" y="136" width="22" height="22" rx="4" fill="#f59e0b" opacity="0.9"/>
+  </g>
+
+  <path d="M235 170 C275 150, 280 180, 320 180" stroke="url(#beamGrad)" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <path d="M405 170 C365 150, 360 180, 320 180" stroke="url(#beamGrad)" stroke-width="2.5" stroke-dasharray="6 4"/>
+
+  <g transform="translate(320, 175)" filter="url(#glow)">
+    <circle r="68" stroke="url(#prismGrad)" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.75">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="52" fill="#081512" stroke="url(#prismGrad)" stroke-width="2.2"/>
+    <polygon points="0,-34 30,0 0,34 -30,0" fill="url(#prismGrad)" opacity="0.9"/>
+    <polygon points="0,-34 30,0 0,6" fill="#ffffff" opacity="0.28"/>
+    <circle r="8" fill="#ffffff"/>
+  </g>
+
+  <g fill="#34d399" filter="url(#glow)">
+    <circle cx="240" cy="96" r="4"/>
+    <circle cx="394" cy="90" r="4.5" fill="#fbbf24"/>
+    <circle cx="320" cy="285" r="4" fill="#38bdf8"/>
+  </g>
+</svg>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AxiomDocs — Document Intelligence &amp; Knowledge Studio</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-name">AxiomDocs</span>
+            <span class="brand-tag">Local Intelligence Studio</span>
+          </div>
+          <div class="brand-sub">Universal Document Analysis &middot; Study Notes &middot; Question Synthesis &middot; Interactive Evaluation</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="model-select-wrap" title="Switch frontend color theme">
+          <span class="control-label">Theme</span>
+          <select id="themeSelect" class="select-input">
+            <option value="emerald">Emerald &amp; Gold</option>
+            <option value="oceanic">Oceanic Sapphire</option>
+            <option value="crimson">Crimson &amp; Ember</option>
+            <option value="daylight">Arctic Daylight</option>
+          </select>
+        </label>
+
+        <label class="model-select-wrap" title="Select local AI analysis profile">
+          <span class="control-label">Engine Profile</span>
+          <select id="modelSelect" class="select-input"></select>
+        </label>
+
+        <button id="openModelLabBtn" class="btn btn-secondary status-pill" type="button">
+          <span class="dot dot-ok"></span>
+          <span>Local AI &middot; Model Lab</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Workspace -->
+    <div class="workspace">
+      <!-- Left Document Vault -->
+      <aside class="sidebar">
+        <div class="panel-header">
+          <h2>Document Vault</h2>
+          <span id="selectedCountBadge" class="badge">0 active</span>
+        </div>
+
+        <div id="dropZone" class="dropzone" tabindex="0" role="button" aria-label="Upload documents">
+          <input
+            id="fileInput"
+            type="file"
+            multiple
+            accept=".pdf,.docx,.doc,.dotx,.odt,.pptx,.ppt,.odp,.xlsx,.xls,.ods,.txt,.md,.markdown,.csv,.json,.py,.js,.ts,.html"
+            hidden
+          />
+          <img src="/static/images/upload-portal.svg" alt="" class="dropzone-portal-img" />
+          <div class="dropzone-title">Drop or click to upload document(s)</div>
+          <div class="dropzone-hint">Study notes, textbooks, reports, specs, spreadsheets, slides, or CVs (PDF, DOCX, PPTX, XLSX, TXT, MD, CSV)</div>
+        </div>
+
+        <div id="uploadStatus" class="upload-status hidden"></div>
+
+        <div class="vault-filter-row">
+          <input id="docFilterInput" class="text-input compact-input" type="search" placeholder="Filter documents..." aria-label="Filter uploaded documents" />
+        </div>
+
+        <div class="doc-toolbar">
+          <button id="selectAllDocsBtn" class="btn-link" type="button">Select all</button>
+          <button id="clearDocsBtn" class="btn-link" type="button">Clear selection</button>
+        </div>
+
+        <div id="documentList" class="document-list">
+          <div class="empty-docs">
+            Upload any PDF, Word, PowerPoint, Excel, or text document. AxiomDocs automatically detects its type, structure, concepts, metrics, and entities locally.
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Studio Panel -->
+      <main class="studio">
+        <!-- Studio Mode Tabs -->
+        <nav class="studio-tabs" role="tablist" aria-label="Studio Workspaces">
+          <button class="tab-btn active" data-tab="query" role="tab" aria-selected="true" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Ask &amp; Extract Data</span>
+          </button>
+          <button class="tab-btn" data-tab="coach" role="tab" aria-selected="false" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>AI Asks You (Coach)</span>
+          </button>
+          <button class="tab-btn" data-tab="questions" role="tab" aria-selected="false" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Prepare Questions</span>
+          </button>
+          <button class="tab-btn" data-tab="notes" role="tab" aria-selected="false" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>Prepare Notes</span>
+          </button>
+        </nav>
+
+        <!-- Live Document Intelligence Strip -->
+        <div id="intelligenceStrip" class="insight-strip">
+          <div class="insight-left">
+            <span class="context-label">Active Scope:</span>
+            <span id="contextDocsSummary" class="context-docs">No document selected — upload or select documents from the Document Vault.</span>
+          </div>
+          <div id="insightMetricsRow" class="insight-metrics hidden"></div>
+        </div>
+
+        <!-- TAB 1: ASK & EXTRACT DATA -->
+        <section id="tab-query" class="tab-panel active">
+          <div class="chat-toolbar">
+            <div class="quick-chips" id="quickChips"></div>
+            <div class="chat-actions">
+              <div class="format-pills" role="group" aria-label="Output format">
+                <button class="fmt-pill active" data-style="auto" type="button">Auto</button>
+                <button class="fmt-pill" data-style="concise" type="button">Concise</button>
+                <button class="fmt-pill" data-style="detailed" type="button">Detailed</button>
+                <button class="fmt-pill" data-style="table" type="button">Table</button>
+                <button class="fmt-pill" data-style="json" type="button">JSON</button>
+              </div>
+              <button id="newChatBtn" class="btn btn-secondary btn-sm" type="button">New Thread</button>
+            </div>
+          </div>
+
+          <div id="chatMessages" class="chat-messages">
+            <div class="welcome-card hero-card">
+              <div class="hero-split">
+                <div>
+                  <div class="hero-eyebrow">100% Local ML + NLP Document Intelligence</div>
+                  <h3 class="hero-title">Interrogate any document, extract structured data, or generate material on demand</h3>
+                  <p>
+                    Upload textbooks, research papers, technical specs, business reports, spreadsheets, or CVs.
+                    AxiomDocs automatically classifies the document, extracts key entities, definitions, requirements, and metrics,
+                    and responds in crisp prose, Markdown tables, or JSON.
+                  </p>
+                </div>
+                <img src="/static/images/hero-studio.svg" alt="AxiomDocs Neural Document Intelligence" class="hero-art" />
+              </div>
+              <div class="hero-grid">
+                <div class="hero-feature">
+                  <strong>Subjects &amp; Research</strong>
+                  <span>Summarize chapters, extract formulas &amp; definitions, compare concepts, and build revision flashcards.</span>
+                </div>
+                <div class="hero-feature">
+                  <strong>Reports, Specs &amp; Data</strong>
+                  <span>Pull requirements, action items, dates, metrics, and tabular insights from business or technical docs.</span>
+                </div>
+                <div class="hero-feature">
+                  <strong>Coaching &amp; Prep</strong>
+                  <span>Let the AI question you turn-by-turn, grade your answers, or build a self-grading quiz bank.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form id="queryForm" class="query-composer">
+            <textarea
+              id="queryInput"
+              class="textarea-input"
+              rows="2"
+              placeholder="Ask any question, say 'summarize', 'extract requirements as table', 'ask me questions', 'prepare notes', or 'output json'..."
+            ></textarea>
+            <button id="sendQueryBtn" class="btn btn-primary" type="submit">Run Query</button>
+          </form>
+        </section>
+
+        <!-- TAB 2: AI ASKS YOU (COACH) -->
+        <section id="tab-coach" class="tab-panel">
+          <div class="studio-config-card">
+            <div class="config-grid">
+              <label class="field">
+                <span>Questioning Mode</span>
+                <select id="coachPersona" class="select-input">
+                  <option value="tutor">Document &amp; Subject Tutor (Comprehension Check)</option>
+                  <option value="viva_examiner">Oral / Viva Examiner (Strict Verification)</option>
+                  <option value="interviewer">Technical &amp; Profile Interviewer</option>
+                  <option value="custom">Custom Evaluation Goal</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Difficulty</span>
+                <select id="coachDifficulty" class="select-input">
+                  <option value="adaptive">Adaptive (Adjusts by Score)</option>
+                  <option value="easy">Foundational (Easy)</option>
+                  <option value="medium">Applied (Medium)</option>
+                  <option value="hard">Deep Analytical (Hard)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Focus Topic / Section (Optional)</span>
+                <input id="coachFocus" class="text-input" type="text" placeholder="e.g. Chapter 3, Security, Architecture, Metrics" />
+              </label>
+            </div>
+            <div id="coachCustomGoalRow" class="field hidden" style="margin-top: 10px;">
+              <span>Custom Evaluation Goal</span>
+              <input id="coachCustomGoal" class="text-input" type="text" placeholder="Specify what the AI should test you on..." />
+            </div>
+            <div class="config-footer">
+              <div id="coachScoreSummary" class="score-pill hidden"></div>
+              <button id="startCoachBtn" class="btn btn-primary" type="button">Start Question Session</button>
+            </div>
+          </div>
+
+          <div id="coachWorkspace" class="coach-workspace">
+            <div class="welcome-card">
+              <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
+                <img src="/static/images/coach-ai.svg" alt="AxiomDocs AI Coach Orb" class="coach-avatar-lg" />
+                <div style="flex:1; min-width:240px;">
+                  <div class="hero-eyebrow">Adaptive Local Grader</div>
+                  <h3>Interactive AI Questioning &amp; Semantic Grading</h3>
+                  <p>
+                    AxiomDocs selects high-value concepts, definitions, rules, or projects from your document, asks you one question at a time,
+                    evaluates your response using TF-IDF cosine similarity and concept coverage, and adapts the next question dynamically.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: PREPARE QUESTIONS -->
+        <section id="tab-questions" class="tab-panel">
+          <div class="studio-config-card">
+            <div class="config-grid four">
+              <label class="field">
+                <span>Question Type</span>
+                <select id="prepQType" class="select-input">
+                  <option value="mixed">Balanced Mixed Set</option>
+                  <option value="mcq">Multiple Choice (MCQ)</option>
+                  <option value="true_false">True / False</option>
+                  <option value="short_answer">Short Answer</option>
+                  <option value="long_answer">Long Analytical Answer</option>
+                  <option value="interview">Applied / Interview Prompts</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Difficulty</span>
+                <select id="prepQDiff" class="select-input">
+                  <option value="mixed">Mixed</option>
+                  <option value="easy">Easy</option>
+                  <option value="medium">Medium</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Question Count</span>
+                <input id="prepQCount" class="text-input" type="number" min="1" max="25" value="8" />
+              </label>
+              <label class="field">
+                <span>Focus Topic (Optional)</span>
+                <input id="prepQFocus" class="text-input" type="text" placeholder="e.g. Algorithms, Compliance, Section 2" />
+              </label>
+            </div>
+            <div class="config-footer">
+              <div class="action-group" id="questionExportBar" style="display:none;">
+                <span id="quizScoreTracker" class="pill good hidden">Score: 0/0</span>
+                <button id="toggleAllAnswersBtn" class="btn btn-secondary btn-sm" type="button">Reveal All</button>
+                <button id="copyQuestionsBtn" class="btn btn-secondary btn-sm" type="button">Copy .md</button>
+                <button id="downloadQuestionsBtn" class="btn btn-secondary btn-sm" type="button">Download .md</button>
+                <button id="downloadQuestionsJsonBtn" class="btn btn-secondary btn-sm" type="button">Export .json</button>
+              </div>
+              <button id="generateQuestionsBtn" class="btn btn-primary" type="button">Prepare Questions</button>
+            </div>
+          </div>
+
+          <div id="questionFilterBar" class="filter-bar hidden"></div>
+
+          <div id="questionsOutput" class="studio-results">
+            <div class="welcome-card">
+              <div class="showcase-split">
+                <div>
+                  <div class="hero-eyebrow">Question Synthesis Engine</div>
+                  <h3>Generate a Self-Grading Question Bank from Any Document</h3>
+                  <p>
+                    Automatically extracts definitions, causal mechanisms, metrics, and core claims to build interactive MCQs
+                    (with domain-authentic distractors), True/False checks, Short/Long Answer questions, and scenario prompts.
+                  </p>
+                </div>
+                <img src="/static/images/quiz-matrix.svg" alt="Question Bank Synthesis Matrix" class="showcase-art" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: PREPARE NOTES -->
+        <section id="tab-notes" class="tab-panel">
+          <div class="studio-config-card">
+            <div class="config-grid">
+              <label class="field">
+                <span>Notes &amp; Brief Format</span>
+                <select id="notesStyle" class="select-input">
+                  <option value="comprehensive">Comprehensive Structured Notes</option>
+                  <option value="executive_brief">Executive &amp; Action Brief</option>
+                  <option value="cheat_sheet">Quick-Reference Cheat Sheet</option>
+                  <option value="exam_prep">High-Yield Exam Prep</option>
+                  <option value="resume_brief">Profile &amp; Career Brief</option>
+                </select>
+              </label>
+              <label class="field" style="grid-column: span 2;">
+                <span>Focus Area / Custom Scope (Optional)</span>
+                <input id="notesFocus" class="text-input" type="text" placeholder="e.g. Prioritize key definitions, requirements, or algorithms" />
+              </label>
+            </div>
+            <div class="config-footer">
+              <div class="action-group" id="notesExportBar" style="display:none;">
+                <button id="copyNotesBtn" class="btn btn-secondary btn-sm" type="button">Copy .md</button>
+                <button id="downloadNotesBtn" class="btn btn-secondary btn-sm" type="button">Download .md</button>
+              </div>
+              <button id="generateNotesBtn" class="btn btn-primary" type="button">Prepare Notes</button>
+            </div>
+          </div>
+
+          <div id="notesOutput" class="studio-results">
+            <div class="welcome-card">
+              <div class="showcase-split">
+                <div>
+                  <div class="hero-eyebrow">TextRank + MMR Synthesis</div>
+                  <h3>Distill Any Document into Structured Notes, Glossaries &amp; 3D Flashcards</h3>
+                  <p>
+                    Captures core takeaways without repetition, extracts key terms and quantitative anchors,
+                    and produces interactive 3D flip-to-review active-recall flashcards.
+                  </p>
+                </div>
+                <img src="/static/images/notes-prism.svg" alt="Knowledge Notes and Flashcards" class="showcase-art" />
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Local AI & Model Lab Modal -->
+  <div id="modelLabModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modelLabTitle">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="modelLabTitle">AxiomDocs Local AI &amp; Model Lab</h3>
+          <div class="inspector-meta">Self-contained Scikit-Learn + NumPy + NLP models running locally with zero external APIs</div>
+        </div>
+        <button id="closeModelLabBtn" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="modelDiagnosticsBox" class="coach-card"></div>
+
+        <div class="coach-card">
+          <h4 style="margin:0 0 8px;">Test Query Intent Classifier</h4>
+          <div class="inspector-search-row">
+            <input id="testIntentInput" class="text-input" type="text" placeholder="Try: 'extract action items as table', 'ask me questions', or 'prepare executive notes'" />
+            <button id="testIntentBtn" class="btn btn-secondary" type="button">Predict Intent</button>
+          </div>
+          <div id="testIntentResult" class="feedback-msg hidden" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="coach-card">
+          <h4 style="margin:0 0 8px;">Teach &amp; Retrain Local Model</h4>
+          <p class="modal-desc" style="margin-bottom:10px;">
+            Add a custom phrasing example to retrain and persist the local Logistic Regression model immediately.
+          </p>
+          <div class="config-grid">
+            <label class="field">
+              <span>Intent Class</span>
+              <select id="trainIntentLabel" class="select-input">
+                <option value="ask_user_questions">ask_user_questions</option>
+                <option value="prepare_questions">prepare_questions</option>
+                <option value="prepare_notes">prepare_notes</option>
+                <option value="extract_structured">extract_structured</option>
+                <option value="summarize">summarize</option>
+                <option value="compare">compare</option>
+                <option value="explain_concept">explain_concept</option>
+                <option value="qa_lookup">qa_lookup</option>
+              </select>
+            </label>
+            <label class="field" style="grid-column: span 2;">
+              <span>Example Query Phrase</span>
+              <input id="trainIntentText" class="text-input" type="text" placeholder="e.g. 'extract compliance deadlines and obligations'" />
+            </label>
+          </div>
+          <div class="config-footer">
+            <div id="trainFeedback" class="feedback-msg hidden" style="margin-right:auto;"></div>
+            <button id="trainIntentBtn" class="btn btn-primary btn-sm" type="button">Train &amp; Save Model</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Document Audit & Inspector Modal -->
+  <div id="inspectorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="inspectorTitle">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="inspectorTitle">Document Audit &amp; AI Detections</h3>
+          <div id="inspectorMeta" class="inspector-meta"></div>
+        </div>
+        <button id="closeInspectorBtn" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="inspectorIntelligence" class="coach-card"></div>
+        <div class="inspector-search-row">
+          <input id="inspectorSearchInput" class="text-input" type="text" placeholder="Search indexed chunks inside this document..." />
+          <button id="inspectorSearchBtn" class="btn btn-secondary" type="button">Search Chunks</button>
+        </div>
+        <div id="inspectorChunks" class="inspector-chunks"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

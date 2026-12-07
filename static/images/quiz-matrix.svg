@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" fill="none">
+  <defs>
+    <linearGradient id="qGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="50%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="180" rx="18" fill="#07120f"/>
+  <circle cx="95" cy="90" r="64" fill="#10b981" opacity="0.14"/>
+  <circle cx="270" cy="90" r="64" fill="#f59e0b" opacity="0.12"/>
+  <g transform="translate(36, 30)">
+    <rect width="136" height="120" rx="14" fill="#0c1c18" stroke="#34d399" stroke-opacity="0.45"/>
+    <rect x="16" y="18" width="96" height="10" rx="5" fill="#e2f4ee" opacity="0.8"/>
+    <rect x="16" y="40" width="104" height="18" rx="6" fill="#10b981" fill-opacity="0.22" stroke="#34d399"/>
+    <circle cx="28" cy="49" r="4" fill="#34d399"/>
+    <rect x="38" y="46" width="64" height="6" rx="3" fill="#a7f3d0"/>
+    <rect x="16" y="66" width="104" height="18" rx="6" fill="#132622"/>
+    <circle cx="28" cy="75" r="4" fill="#6c8780"/>
+    <rect x="38" y="72" width="54" height="6" rx="3" fill="#9eb7b0"/>
+    <rect x="16" y="92" width="104" height="18" rx="6" fill="#132622"/>
+    <circle cx="28" cy="101" r="4" fill="#6c8780"/>
+    <rect x="38" y="98" width="70" height="6" rx="3" fill="#9eb7b0"/>
+  </g>
+  <g transform="translate(194, 34)">
+    <rect width="130" height="112" rx="14" fill="#0c1c18" stroke="url(#qGrad)" stroke-width="1.6"/>
+    <circle cx="65" cy="48" r="24" fill="url(#qGrad)" opacity="0.22" stroke="url(#qGrad)" stroke-width="2"/>
+    <path d="M58 43 C58 37 72 37 72 44 C72 48 65 49 65 54" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="65" cy="61" r="2" fill="#ffffff"/>
+    <rect x="26" y="84" width="78" height="8" rx="4" fill="#e2f4ee" opacity="0.65"/>
+  </g>
+</svg>

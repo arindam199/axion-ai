@@ -1,5 +1,9 @@
 # Axion AI — Local Document Intelligence & Knowledge Studio
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-axion--ai--pink.vercel.app-0EA5E9?style=for-the-badge&logo=vercel&logoColor=white)](https://axion-ai-pink.vercel.app)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Python-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Scikit-Learn](https://img.shields.io/badge/ML-Scikit--Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+
 A **100% offline, self-contained local AI studio** built with **FastAPI**, **Scikit-Learn**, **NumPy**, and custom **NLP knowledge extractors** — zero external APIs or API keys required.
 
 Designed for **all document types**: academic textbooks & lecture notes, research papers, technical specifications, business/compliance reports, spreadsheets, presentations, and resumes/CVs.
@@ -13,18 +17,26 @@ Designed for **all document types**: academic textbooks & lecture notes, researc
 5. **Graph TextRank + MMR Summarizer** — generates structured notes, executive briefs, cheat sheets, exam prep guides, and interactive 3D flashcards.
 6. **Semantic Coach Grader** — evaluates user answers (`0–10`) via semantic cosine similarity and key-concept coverage.
 
-## Quick Start (Windows PowerShell)
+## Quick Start
 
 ```powershell
-cd c:\Users\Arindam\Desktop\docmind-ai
+git clone https://github.com/arindam199/axion-ai.git
+cd axion-ai
 .\run.ps1
+```
+
+Or run directly with Python:
+
+```bash
+pip install -r requirements.txt
+uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
 Open **http://127.0.0.1:8000** in your browser.
 
 ## Running Tests
 
-```powershell
-cd c:\Users\Arindam\Desktop\docmind-ai
-.\.venv\Scripts\python.exe -m pytest -v
+```bash
+pip install -r requirements-dev.txt
+pytest -v
 ```
